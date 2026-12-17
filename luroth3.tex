@@ -1,0 +1,498 @@
+\documentclass[11pt]{amsart}
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz-cd}
+\usepackage[margin=1.2in]{geometry}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{que}[theorem]{Open Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{definition}[theorem]{Definition}
+
+\newcommand{\Supp}{\operatorname{Supp}}
+\newcommand{\Frac}{\operatorname{Frac}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\VV}{\mathcal{V}}
+
+
+\title[Centralizers in free group algebras]{Centralizers in free group algebras:\\ the curve is always a line}
+\author{Nikita A. Miasnikov}
+\author{Alexei G. Myasnikov}
+\date{November 27, 2026.}
+
+\begin{document}
+\begin{abstract}
+Let $k$ be a field and $F$ a free group.  In \cite{M} the first author proved that the
+centralizer $C$ of a non-scalar element $u\in kF$ is either $k[t,t^{-1}]$ or the
+coordinate ring of the complement of a $k$-point $p$ in a proper nonsingular
+curve $W$ over $k$, and asked in effect whether $W$ can fail to be a line. 
+We use a L\"uroth-type result to show that it cannot: $C\cong k[t]$ whenever $u$ is not supported on a
+cyclic subgroup.  
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $k$ be a field and $F$ a free group.  For $u\in kF$, its centralizer is
+the $k$-subalgebra
+\[
+C_{kF}(u)=\{a\in kF:au=ua\}.
+\]
+For $u=\sum_{g\in F}a_g g$, its support is the set 
+$\Supp(u)=\{g\in F:a_g\ne0\}$.
+
+We study the structure of $C_{kF}(u)$ for non-scalar $u$.  The
+group-theoretic starting point is familiar: the centralizer of a
+nonidentity element of a free group is infinite cyclic.  If
+$C_F(g)=\langle r\rangle$, then $C_{kF}(g)=k[r,r^{-1}]$.
+For an arbitrary element of $kF$, however, the support can contain words
+that do not lie in a common cyclic subgroup, so the above result
+does not determine its centralizer.
+
+The corresponding problem for free associative algebras was solved by
+Bergman in 1969~\cite{B}.  He proved that the centralizer of every
+non-scalar element of $k\langle X\rangle$ is $k[z]$ for some
+$z\in k\langle X\rangle$.  In particular, commuting elements can be
+expressed as polynomials in one common element.  This gives a strong
+restriction on the commutative subalgebras of a free associative algebra.
+Alternative approaches to Bergman's theorem have also been developed
+using generic matrices; see Belov-Kanel, Razavinia, and Zhang~\cite{BRZ}.
+
+For free group algebras, the first author obtained a geometric description of
+centralizers in 2018~\cite{M}.  If a non-scalar element $u$ is supported on
+a cyclic subgroup, its centralizer is a Laurent polynomial algebra.
+Otherwise, he proved that there exist a proper nonsingular curve $W$
+over $k$ and a point $p\in W(k)$ such that
+\begin{equation}\label{eq:curve}
+C_{kF}(u)\cong\mathcal O_W(W\setminus\{p\}).
+\end{equation}
+Thus the centralizer is the coordinate ring of a curve with one rational
+point at infinity.  This description by itself allows curves of positive genus.
+However, for homogeneous elements with respect to a $\ZZ$-grading of $F$,
+the first author proved that $C_{kF}(u) \cong k[t]$ \cite[Proposition 6.6]{M}.  
+
+We prove that this is always the case, namely, that the curve in \cite[Theorem 6.5]{M} is $\PP^1_k$.
+
+%\begin{definition}\label{def:curve}
+%By an \emph{affine curve over $k$} we mean the scheme $\Spec C$ where $C$ is a commutative finitely generated $k$-algebra of Krull dimension $1$. 
+%\end{definition}
+% When a finitely generated $k$-algebra $C$ is a domain, its Krull dimension equals the transcendence degree of $\Frac C$~\cite[Theorem 11.25 and Chapter 11, Exercise 3]{AM}.
+
+To get our result about free group algebras, we will first prove the following general L\"uroth-type result:
+\begin{theorem}\label{thm:main}
+Let $M$ be a bi-orderable monoid such that $LM$ is a $2$-fir (see Definition~\ref{def:2fir}) for every field $L$. 
+Suppose $k\subset C\subset kM$ is a commutative finitely generated normal $k$-subalgebra.  Then 
+\[C\cong k[t] \qquad\text{ or }\qquad  C\cong k[t,t^{-1}]\]
+or equivalently, $\Spec C\cong\PP^1_k\setminus Z$ where $Z$ consists of  $1$ or $2$ $k$-rational points.
+\end{theorem}
+Note that by Remark~\ref{rem:integral-closure}, if $C$ is not normal, this result can always be applied to the normalization of $C$.
+\begin{corollary}\label{cor:main}
+Let $F$ be a free group, let $u\in kF$ be non-scalar, and let $C$ be its centralizer in $kF$.
+\begin{enumerate}
+\item\label{cycliccase} If $\Supp(u)$ lies in a cyclic subgroup of $F$, then $C\cong k[t,t^{-1}]$.
+\item\label{generalcase} Otherwise $C\cong k[t]$.
+\end{enumerate}
+\end{corollary}
+The field $k$ is arbitrary, and the rank of $F$ may be infinite.
+\begin{proof}
+Part (\ref{cycliccase}) is \cite[Corollary 6.3]{M}.  The contribution of this paper is
+Part (\ref{generalcase}).  A free group $F$ meets the hypotheses of the above theorem
+because it is bi-orderable and for every field $L$, the group algebra $LF$ is a fir, in particular a $2$-fir \cite[Corollary 7.11.8]{Cohn}.  
+When $C$ in the theorem is the centralizer of an element in $kF$ not supported on a cyclic subgroup, by \eqref{eq:curve} $|Z| = 1$.
+\end{proof}
+
+This result gives a complete classification in the case of a free group algebra: the centralizer of a
+non-scalar element is the coordinate ring of the affine line or of the
+affine line with the origin removed.  In particular, every such
+centralizer is a principal ideal domain.
+
+The conclusion also describes commuting elements inside the free group
+algebra.  In the noncyclic case there is an element $z\in kF$ such that
+$C_{kF}(u)=k[z]$, so every element commuting with $u$ is a polynomial in
+$z$.  In the cyclic case,
+$C_{kF}(u)=k[r,r^{-1}]$, where $\langle r\rangle$ is the maximal cyclic
+subgroup containing $\Supp(u)$.  Thus every commuting pair with at least
+one non-scalar member consists either of polynomials in one element of
+$kF$ or of Laurent polynomials in one group element.
+
+For $F\ne1$, Corollary~\ref{cor:main} also classifies the maximal commutative
+$k$-subalgebras of $kF$.  Indeed, if $A$ is such a subalgebra and
+$u\in A\setminus k$, then $A\subseteq C_{kF}(u)$, and the latter is
+commutative; maximality gives $A=C_{kF}(u)$.
+
+Corollary~\ref{cor:main} gives a partial answer to \cite[Open Question 7.1]{M}, which asks:
+
+\emph{Does every finitely generated subalgebra $A\neq k$ of $kF$ admit a $k$-algebra homomorphism $f:A\to k[t,t^{-1}]$ which is nontrivial in the sense that $f(A)\neq k$?}
+
+Corollary~\ref{cor:main} shows that if $A$ is commutative, then such a
+homomorphism exists, since $A$ lies in the centralizer of any of its non-scalar elements.
+
+We used AI in this work.
+
+\section{Base Change to the Function Field and the Tautological Point}
+Throughout the paper, $\otimes$ denotes $\otimes_k$.
+
+
+\begin{lemma}\label{lemma:comm-alg}
+Let $C \subset K$ be arbitrary commutative $k$-algebras, and $R$ a module over $C$.  Then $K\otimes R$ is naturally a $K\otimes C$-module.
+An element
+$c\in C$ gives two elements of $K\otimes C$, namely $c=1\otimes c$ and $\bar c=c\otimes 1\in K$. 
+Let $S\subset C$ be any set.  Then 
+\begin{equation}\label{ideal-generation}
+\sum\limits_{c\in S}(c-\bar{c})K\otimes R = \sum\limits_{c\in k[S]}(c-\bar{c})K\otimes R 
+\end{equation}
+and the sequence of $K\otimes C$-linear maps is exact:
+\begin{equation}\label{eq:generic-closed}
+0\to \sum\limits_{c\in k[S]}(c-\bar{c})K\otimes R \to K\otimes R\to K\otimes_{k[S]}R \to 0.
+\end{equation}
+\end{lemma}
+\begin{proof}
+ For $c,c'\in C$,
+\[
+cc'-\bar c\,\bar c'=(c-\bar c)\,c'+(c'-\bar c')\,\bar c,
+\]
+and that gives \eqref{ideal-generation}.
+
+For $f\in K$, $r\in R$ and $c\in k[S]$, write
+\[
+f\otimes cr-f\bar c\otimes r = (c-\bar c)(f\otimes r).
+\]
+Equation \eqref{eq:generic-closed} now follows by definition of the tensor product.
+\end{proof}
+
+\subsection{The tautological point}
+\begin{corollary}\label{cor:criterion}
+Suppose $C$ is a domain and $K=\Frac C$.
+
+\[
+(v-\bar{v})C_K = \sum\limits_{c\in C}(c-\bar{c})C_K \qquad \text{iff} \qquad K\otimes_{k[v]}C = K \qquad \text{iff} \qquad k(v) = K.
+\]
+\end{corollary}
+\begin{proof}
+The first equivalence follows from Lemma~\ref{lemma:comm-alg}.  By functoriality of extending coefficients 
+\[
+K\otimes_{k[v]}C \cong K\otimes_{k(v)}\left(k(v)\otimes_{k[v]}C\right).\]
+Since the ring $k(v)\otimes_{k[v]}C$ is localization of $C$ by the multiplicative set $k(v)\setminus \{0\}$, and, being a domain, $C$ is a torsion free $k[v]$-module,  
+\[C \hookrightarrow k(v)\otimes_{k[v]}C.\]
+As extension of the base field preserves dimensions, 
+\[
+K\otimes_{k[v]}C = K \qquad \text{iff} \qquad  k(v)\otimes_{k[v]}C = k(v) \qquad \text{ iff }\qquad C\subset k(v) \qquad\text{ iff }\qquad k(v) = K.
+\]
+\end{proof}
+
+
+\begin{remark}[Geometric Picture]
+Extending coefficients from $k$ to $K$ produces the scheme $\Spec(K\otimes C)$.
+The generic point of $\Spec C$ lifts to a closed \emph{tautological} $K$-point $\tilde{\eta}$ on the new scheme, corresponding to the multiplication map $K\otimes C \to K$ ($f\otimes c \mapsto f\bar{c}$).  By Lemma~\ref{lemma:comm-alg}, taking $R=C$ and $S=C$, the relations $c - \bar c$ for $c\in C$ generate the maximal ideal of $\tilde{\eta}$, while $\bar{c}$ is the value of $c$ at $\tilde{\eta}$.
+\end{remark}
+
+
+%\addvspace{\baselineskip}\noindent
+%For the remainder of this section let $C$ be the coordinate ring of a reduced and irreducible affine curve over $k$ and let $K=\Frac C$.
+
+%\subsection{The generic fiber of $v$.}\label{subsec:generic-fiber} Let $v\in C$ be transcendental.  Since $K$ has transcendence degree $1$ over $k$, it is algebraic over $k(v)$, hence $k(v)\otimes_{k[v]}C = K$.
+%So the generic fiber under any non-constant function consists of the generic point of $\Spec C$.
+
+
+Thus $C$ is a rational curve if and only if the ideal of $\tilde{\eta}$ is principal.  We will use this criterion to prove Theorem~\ref{thm:main}.
+
+\section{Proof Preliminaries}\label{Preliminaries}
+We fix a monoid $M$ satisfying the hypotheses of Theorem~\ref{thm:main}.
+
+\subsection{Bi-ordering}\label{biordering}
+If $<$ is a bi-ordering on $M$ and $L$ is a
+field, then for nonzero $A,B\in LM$ the largest element of $\Supp(AB)$ is
+the product of the largest elements of $\Supp(A)$ and $\Supp(B)$, and its
+coefficient is the product of the two leading coefficients.  In particular,
+$LM$ is a domain whose units are the elements $\lambda g$ with
+$\lambda\in L^{*}$ and $g$ an invertible element of $M$.
+
+\subsection{The 2-fir property}
+\begin{definition}\label{def:2fir}
+A \emph{$2$-generator free ideal ring} or a \emph{$2$-fir} can be defined as a domain (i.e., a ring without zero-divisors) with the property that: 
+whenever elements $x,y$ have a nonzero common right multiple, the right ideal
+they generate is principal \cite[Theorem 2.3.1]{Cohn}.
+\end{definition}
+\begin{lemma}\label{lem:2fir}
+If $p_1,\dots,p_n$ are
+elements of a $2$-fir such that every pair $p_i$, $p_j$ has a
+nonzero common right multiple, then $\{p_1,\dots,p_n\}$ generates a
+principal right ideal.  In particular, this holds if $p_1,\dots,p_n$ commute.
+\end{lemma}
+\begin{proof}
+For the purposes of this proof let $A$ denote the $2$-fir.  We may assume no $p_i$ is $0$.
+We show by induction on $m$ that
+$J_m=p_1A+\dots+p_mA$ is principal.  Suppose $J_m=q\,A$.  Then $p_1$ is a right multiple of $q$ and hence a nonzero common right multiple of $p_1$ and $p_{m+1}$ is also a right multiple of $q$.  So by the $2$-fir property, the
+right ideal $q\,A+p_{m+1}A=J_{m+1}$ is principal.
+\end{proof}
+
+\subsection{No algebraic elements}\label{subsec:alg-closed}
+Let $v \in kM\setminus k$.  Choose $g\in\Supp(v)$ with $g\neq 1$, and a bi-ordering of $M$ with $g>1$ (reverse a given bi-ordering if necessary).  Then the largest element $r$ of $\Supp(v)$ satisfies $r>1$.
+Then 
+\[
+\max\Supp(v^n) = r^n > r^m = \max\Supp(v^m) \qquad\text{ when }\quad n > m.
+\]
+Let $f\in k[x]$, $f = x^n + a_{n-1} x^{n-1} + \dots + a_1x + a_0$.  Let $v_r$ be the coefficient of $r$ in $v$.  Then the coefficient of $r^n$ in $f(v)$ is $v_r^n\neq 0$,
+and it follows that $v$ is transcendental over $k$.
+
+\subsection{Gauss's lemma}
+Let $\nu$ be a valuation on a field $K\supset k$ that vanishes on $k$.  For $A=\sum_g A_g\,g\in KM$, $A\neq 0$, put
+\[
+\nu(A)=\min_g \nu(A_g).
+\]
+
+\begin{lemma}[Gauss]\label{lem:gauss}
+For nonzero $A,B\in KM$,
+$\nu(AB)=\nu(A)+\nu(B)$.
+\end{lemma}
+
+\begin{proof}
+Multiplying $A$ and $B$ by suitable elements of $K^{*}$, we may assume
+$\nu(A)=\nu(B)=0$.  Then $A,B$ have coefficients in the local ring
+$\cO_\nu$, and their images in $\kappa(\nu)M$ are nonzero.  Since
+$\kappa(\nu)M$ is a domain, the image of $AB$ is nonzero, so
+$\nu(AB)=0$.
+\end{proof}
+
+\section{Principality}
+\subsection{Extending the ideal of $\tilde{\eta}$ to $kM$}\label{subsec:ext-J} Let 
+\[k\subset C \subset kM, \qquad K=\Frac C\]
+ with $C$ commutative finitely generated $k$-algebra.
+Put 
+\[R_K=K\otimes R=KM.\]
+ 
+ The field $K$ is central in $R_K$.  
+
+An observation key to the proof of Theorem~\ref{thm:main} is the following: $R$ is a left $C$-module, so \(R_K\) is a \(K\otimes C\)-module.  For any \(p_1,\dots, p_n \in K\otimes C\), the sum
+\[\sum_{i=1}^n p_i R_K\]
+ is both a right ideal of \(R_K\) and a left \(K\otimes C\)-submodule. This bimodule structure is the bridge by which the non-commutative $2$-fir property of \(R_K\) controls commutative geometry of \(\Spec(K\otimes C)\).
+
+Let
+\[
+J=\sum_{c\in C}(c-\bar c)\,R_K ,
+\]
+a right ideal of $R_K$.
+
+\begin{remark}\label{lem:proper}
+Let $S\subset C$ be a set.
+Since $K$ is flat over $k[S]$ and $C\subseteq R$,
+the map 
+\[
+K\otimes_{k[S]} C\hookrightarrow K\otimes_{k[S]} R
+\]
+ is injective. 
+In particular, setting $S=C$ gives $K\otimes_C R\neq 0$, hence $J$ is proper.
+\end{remark}
+\begin{lemma}\label{lem:principal}
+$J=D\,R_K$ for some $D\in R_K$, and $D$ is not a unit.
+\end{lemma}
+
+\begin{proof}
+Let $c_1,\dots,c_r$ generate $C$ as a $k$-algebra.
+Then by \eqref{ideal-generation}, $J$ is generated as a right ideal by $p_i=c_i-\bar c_i$,
+$i=1,\dots,r$.  The $p_i$ commute pairwise, hence by Lemma~\ref{lem:2fir}, $J$ is principal.  Finally, $D$ is not a
+unit by Remark~\ref{lem:proper}.
+\end{proof}
+
+\subsection{Proposition $k(v)=K$}
+\begin{proposition}\label{prop:principality}  Under the notation and assumptions of Subsection~\ref{subsec:ext-J}, suppose there is a set $\VV$ of discrete valuations on $K/k$ and $\nu_P\in \VV$ such that, denoting for brevity 
+\[E= \cap_{\nu\in\VV\setminus\{\nu_p\}}\cO_V,\] and $\cO_P$ the local ring of $\nu_p$,
+\[k = \cO_P \cap E \subsetneq E \subseteq C.\]
+Then for $v\in E$ with a pole under $\nu_p$ of lowest positive order, 
+\[J = (v - \bar{v})R_K\qquad \text{and}\qquad k(v) = K.\]
+\end{proposition}
+\begin{proof}
+For ease of speech, will formally think of valuations as associated to "points'' without making any implications about the nature of those "points".
+Set $s = -\nu_p(v)$.  Thus $s$ is the order of the pole of $v$ at $p$. 
+%For any closed point $x$ in $\PP^1_k$, 
+%\[
+%[K:k(v)] = \sum\limits_{q\to x}e_{q/x}[\kappa(q):\kappa(x)]
+%\]
+%where $e_{q/x}$ is the ramification index defined by $\nu_q|_{k(v)} = e_{q/x} \nu_x$, and the sum is over all points in $W$ above $x$.
+%Under the rational function $v$, $p$ is the sole point above $\infty\in\PP^1_k$; therefore, for $x=\infty$, the general formula above reduces to 
+%\begin{equation}\label{eq:degv}
+%[K:k(v)] = s[\kappa(p):k].
+%\end{equation}
+%This shows that $v$ is also of the lowest degree.  
+
+Since $v-\bar v\in J$,
+Lemma~\ref{lem:principal} gives
+\begin{equation}\label{eq:fact}
+v-\bar v=D\,q\qquad\text{for some } q\in R_K .
+\end{equation}
+
+\subsection*{Step 1: contents of $v-\bar v$}
+Write $v=\sum_g a_g\,g$ with $a_g\in k$.  The coefficient of $g\neq 1$ in
+$v-\bar v$ is $a_g$, and the coefficient of $1$ is $a_1-\bar v$.  As $v$ is
+not a scalar, some $a_g$ with $g\neq 1$ is nonzero.  Since $\bar v$ is
+regular away from $p$ and has a pole of order $s$ at $p$,
+\begin{equation}\label{eq:content}
+\nu_P(v-\bar v)=0\ \ (P\neq p),\qquad \nu_p(v-\bar v)=-s .
+\end{equation}
+
+\subsection*{Step 2: normalizing by an extreme coefficient}
+Choose $g\in\Supp(v)$ with $g\neq 1$, and a bi-ordering of $M$ with $g>1$
+(reverse a given bi-ordering if necessary).  Then the largest element $g_1$
+of $\Supp(v-\bar v)$ satisfies $g_1>1$, so its coefficient is
+$a_{g_1}\in k^{*}$.  Let $D_{\max}$ and $q_{\max}$ denote the coefficients of
+the largest elements of $\Supp(D)$ and $\Supp(q)$.  By Section~\ref{biordering} and
+\eqref{eq:fact},
+\[
+D_{\max}\,q_{\max}=a_{g_1}\in k^{*}.
+\]
+Replacing $(D,q)$ by $(D f^{-1}, fq)$ with $f=D_{\max}\in K^{*}$,
+which changes neither \eqref{eq:fact} nor $J=D\,R_K$, we may assume
+\[
+D_{\max}=1,\qquad q_{\max}=a_{g_1}\in k^{*}.
+\]
+
+\subsection*{Step 3: the coefficients of $D$ and $q$}
+Because $D$ and $q$ each have a coefficient in $k^{*}$, we have
+$\nu_P(D)\le 0$ and $\nu_P(q)\le 0$ for every $P$.  By
+Lemma~\ref{lem:gauss} and \eqref{eq:content}, for $P\neq p$,
+\[
+\nu_P(D)+\nu_P(q)=0,\qquad\text{hence}\qquad \nu_P(D)=\nu_P(q)=0 ,
+\]
+and at $p$,
+\[
+\nu_p(D)=-a,\qquad \nu_p(q)=-(s-a)\qquad\text{for } 0\le a \le s.
+\]
+So every coefficient of $D$ is regular away from $p$ with a pole of order
+at most $a$ at $p$, and similarly for $q$ with $s-a$. 
+Since $s$ is the lowest possible positive pole order at $p$ for functions regular away from $p$, either
+\[
+a=0 \text{ and } D\in kM\qquad\text{ or }\qquad a=s \text{ and } q \in kM.
+\]
+
+\subsection*{Step 4: one of the factors is a unit}
+For a $k$-linear map $\phi\colon K\to k$, let $\Phi=\phi\otimes\mathrm{id}\colon KM\to kM$ be
+$\phi$ applied to coefficients.  Then 
+\[
+\Phi(xA)=x\,\Phi(A),\qquad \Phi(Ax)=\Phi(A)\,x \qquad \text{ for } x\in kM, A\in KM.
+\]
+Since $v\notin k$, the elements $1$ and $\bar v$ of $K$ are linearly independent over $k$.  Fix $\phi$ with $\phi(1)=0$ and $\phi(\bar v)=-1$.  Then
+\[
+\Phi(v-\bar v)=\phi(1)\,v-\phi(\bar v)=1.
+\]
+
+\emph{Case $a=0$.}  Then $D\in kM$ and applying $\Phi$ to \eqref{eq:fact} gives $D\,\Phi(q)=1$, so $D$ is a unit
+of $kM$, contradicting Lemma~\ref{lem:principal}.
+
+\emph{Case $a=s$.}  Now $q\in kM$, and applying $\Phi$
+to \eqref{eq:fact} gives $\Phi(D)\,q=1$.  So $q$ is a unit, and
+\begin{equation}\label{eq:J}
+J=D\,R_K=(v-\bar v)\,R_K .
+\end{equation}
+
+\subsection*{Step 5: $k(v)=K$}
+In the commutative diagram of $K\otimes C$-linear maps
+\[
+\begin{tikzcd}[column sep=large, row sep=large]
+K\otimes_{k[v]} C \arrow[r] \arrow[d] & K\otimes_{k[v]} R \arrow[d] \\
+K\otimes_C C \arrow[r] & K\otimes_C R
+\end{tikzcd}
+\]
+the horizontal maps are injective by flatness of $K$ (Remark~\ref{lem:proper}), while the vertical map on the right is an isomorphism
+by Lemma~\ref{lemma:comm-alg} and \eqref{eq:J}.  That makes the left vertical arrow injective, and in fact an isomorphism.  
+Then by Corollary~\ref{cor:criterion}, 
+\[k(v) = K.\]
+
+\end{proof}
+\section{Proof of Theorem \ref{thm:main}}
+\subsection*{Step 6: $\operatorname{tr.deg}_k K = 1$}
+By Subsection~\ref{subsec:alg-closed}, $k$ is algebraically closed in $K$ and $\operatorname{tr.deg}_k K \ge 1$.
+Suppose $x, y\in K$ are algebraically independent over $k$.   We can assume $x, y \in C$.   
+
+Proposition~\ref{prop:principality} applies to
+$k[x,y]$ as $C$, all valuations at primes of  $\PP^2_k$ of height $1$ as $\VV$ and $v_\infty$ as $p$, yielding the contradiction that $k(x,y) \cong k(t)$.
+Hence $\operatorname{tr.deg}_k K = 1$.
+
+\subsection*{Step 7: $K = k(v)$}
+
+Let $W$ be a proper connected nonsingular curve over $k$ such that $\Spec C$ is an open subscheme of $W$.
+Then $C$ with all places of $K/k$ as $\VV$ and any place in $W\setminus \Spec C$ as $p$ satisfy the hypothesis of Proposition~\ref{prop:principality}.   With $v$ as in the proposition,  we have $K = k(v)$.  Thus $v$ furnishes an isomorphism $W\cong \PP^1_k$, and since $v$ has a pole at $p$, it identifies $p$ 
+with $\infty$ of $\Spec k[t]$, a $k$-rational point.  Since $p$ was any point at infinity, every point at infinity is $k$-rational.
+\subsection*{Step 8: At most $2$ points at $\infty$}
+%The isomorphism $v\colon W\to\PP^1_k$ sends $p$ to $\infty$.  Since every other point $P\in Z=W\setminus\Spec C$ is $k$-rational, $a_P = v(P)\in k$.   Since the polynomial $t-a_P$ vanishes only at $a_P$, with the established isomorphism of curves, $v-a_P$ likewise has a single zero at $P$, and therefore is a non-scalar unit of $C$, hence a unit of $kM$.   
+%By Subsection~\ref{biordering}, $v-a_P$ is a monomial $\lambda g$ where $\lambda\in k^*$ and $g$ is an invertible element of $M$.
+%
+%If there were two such points $P_1\neq P_2\in Z$, then $2$ monomials in $kM$ would differ by a nonzero scalar, which is impossible since $M$ is a basis for $kM$.
+If $P$ is another point at infinity of $\Spec C$, using it as $p$ in Proposition~\ref{prop:principality} gives $u\in C$ such that $J=(u-\bar u)R_K$.  Since both $v-\bar{v}$ and $u-\bar{u}$ generate $J$ and since units in in $KM$ are invertible monomials (Subsection~\ref{biordering}), 
+\[v - \bar{v} = \lambda g(u-\bar{u}), \qquad \lambda\in K, \qquad g\in M \text{ invertible}.\]
+Since both $v-\bar{v}$ and $u - \bar{u}$ contain exactly one monomial whose coefficient is in $K\setminus k$, namely the constant term, it follows that  if $\lambda \in k$, then $g=1$ contradicting $P\neq p$.  
+
+Hence $\lambda \notin k$ and 
+\[\Supp v\subseteq\{1, g\}\qquad\text{and}\qquad \Supp u\subseteq \{1, g^{-1}\}.\]
+If there was yet a third point $P_2$ in $W\Spec C$, the support of the corresponding function $w$ would satisfy one of these inclusions.  But that would mean that $w$ has the same pole as one of $v$, $u$, implying that $P_2$ equals one of $P$, $p$.
+
+\qed
+
+\section{Complements}
+\begin{remark}
+One can weaken the hypothesis of Lemma~\ref{lem:2fir} to require that the graph
+with vertices $p_1,\dots,p_n$, having an edge between $p_i$ and
+$p_j$ if and only if $p_i$ and $p_j$ have a nonzero common right
+multiple, is connected. 
+\end{remark}
+\begin{remark}[Integral closure]\label{rem:integral-closure}
+Suppose $k\subset E \subset kM$ is a finitely generated commutative $k$-algebra.
+Let $\overline{E}$ be the integral closure of $E$ in $\Frac E$.   
+By \cite[Corollary 4.4]{B}, the inclusion of $E$ in $kM$ extends uniquely to an embedding of $\overline{E}$ 
+in $kM$.  Let $C$ be the image ring under this embedding.  By the finiteness of integral closure,  $C$ satisfies the hypotheses of Theorem~\ref{thm:main}.
+\end{remark}
+\begin{remark}
+It follows from \cite[Proposition 4.3]{B} that in addition to being integrally closed, the extension $C$ of $E$ can be chosen to be closed under \emph{taking left fractions in} $kM$.  That means that whenever $ay=b$, with $a, b\in C$, $a\neq 0$, and $y\in R$, it follows that $y\in C$.  It is not immediately clear why this closure should inherit finite generation from $E$.
+\end{remark}
+\begin{remark}[An irreducibility statement]
+Steps 1--4 use only the factorization \eqref{eq:fact}, not the origin of
+$D$.  They show that for $v$ regular away from $p$ and of minimal positive pole at $p$, $v-\bar v$
+is an atom of $KM$.
+\end{remark}
+\begin{remark} 
+Free groups and, more generally, locally free groups furnish examples with both $1$ and $2$ points at infinity.  We wonder if any other groups satisfy the hypotheses of Theorem~\ref{thm:main}.
+\end{remark}
+\begin{remark} If the finite generation assumption were dropped from Theorem~\ref{thm:main}, the theorem would become false.  
+A counter-example is $M = t^\mathbb{Q}$, $C=kM$.
+\end{remark}
+%\begin{remark}\cite[Open Question 7.1]{M} asks:
+%
+%\emph{ Does every finitely generated subalgebra $A\neq k$ of $kF$ admit a $k$-algebra homomorphism $f:A\to k[t,t^{-1}]$ which is nontrivial in the sense that  $f(A)\neq k$?}
+%
+%Corollary~\ref{thm:main} shows that if $A$ is commutative, then such a
+%homomorphism exists, since $A$ lies in the centralizer of any of its non-scalar elements.\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{AM}
+M.~F.~Atiyah and I.~G.~Macdonald,
+\emph{Introduction to Commutative Algebra},
+Addison-Wesley Publishing Co., Reading, Mass.--London--Don Mills, Ont., 1969.
+\bibitem{B}
+G.~M.~Bergman, \emph{Centralizers in free associative algebras},
+Trans. Amer. Math. Soc. \textbf{137} (1969), 327--344.
+
+\bibitem{BRZ}
+A.~Belov-Kanel, F.~Razavinia, and W.~Zhang,
+\emph{Centralizers in free associative algebras and generic matrices},
+Mediterr. J. Math. \textbf{20} (2023), article 85.
+
+\bibitem{Cohn}
+P.~M.~Cohn, \emph{Free Ideal Rings and Localization in General Rings},
+Cambridge University Press, 2006.
+
+\bibitem{M}
+N.~Miasnikov, \emph{Centralizers in free group algebras and nonsingular
+curves}, J. Algebra \textbf{516} (2018), 490--513;
+arXiv:1611.03555v4.
+
+\end{thebibliography}
+
+\end{document}
